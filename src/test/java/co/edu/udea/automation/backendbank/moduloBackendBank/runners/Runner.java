@@ -6,8 +6,8 @@ import org.junit.runner.RunWith;
 
 @RunWith(CucumberWithSerenity.class)
 @CucumberOptions(
-        features = "src/test/resources/features/.../",
-        glue = "co.edu.udea.automation.backendbank.stepdefinitions",
+        features = "src/test/resources/features",
+        glue = "co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions",
         snippets = CucumberOptions.SnippetType.CAMELCASE
 )
 public class Runner {}
