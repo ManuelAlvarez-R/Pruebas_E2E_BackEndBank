@@ -1,10 +1,14 @@
-# Gradle
+# Gradle. El proyecto usa el Gradle 8.14.7 de GRADLE_HOME, no el wrapper.
+# El wrapper que genera el IDE (por ejemplo Gradle 9.x) no se versiona.
 .gradle/
 build/
-!gradle/wrapper/gradle-wrapper.jar
+/gradlew
+/gradlew.bat
+/gradle/
 
 # Salida de Serenity (reportes HTML, screenshots, json)
 target/
+.serenity/
 
 # IntelliJ
 .idea/
@@ -12,6 +16,7 @@ target/
 *.ipr
 *.iws
 out/
+/history/
 
 # Eclipse
 .classpath
@@ -19,9 +24,14 @@ out/
 .settings/
 bin/
 
+# VS Code
+.vscode/
+
 # Compilados y logs
 *.class
 *.log
+hs_err_pid*
+replay_pid*
 
 # Sistema
 .DS_Store
