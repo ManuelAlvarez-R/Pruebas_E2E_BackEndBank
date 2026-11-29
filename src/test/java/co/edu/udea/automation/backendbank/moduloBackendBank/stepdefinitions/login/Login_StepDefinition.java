@@ -1,4 +1,4 @@
-package co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions;
+package co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions.login;
 
 import co.edu.udea.automation.backendbank.moduloBackendBank.models.Cliente;
 import co.edu.udea.automation.backendbank.moduloBackendBank.questions.RespuestaDelServicio;
@@ -25,7 +25,7 @@ import static org.hamcrest.Matchers.lessThan;
 import static org.hamcrest.Matchers.not;
 
 // HU 1.4: Sign in to the system
-public class AutenticacionStepDefinition {
+public class Login_StepDefinition {
 
     private static final int INTENTOS_MAXIMOS = 3;
 

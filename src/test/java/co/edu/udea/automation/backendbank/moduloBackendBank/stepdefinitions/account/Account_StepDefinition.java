@@ -1,4 +1,4 @@
-package co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions;
+package co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions.account;
 
 import co.edu.udea.automation.backendbank.moduloBackendBank.models.Cliente;
 import co.edu.udea.automation.backendbank.moduloBackendBank.questions.RespuestaDelServicio;
@@ -27,7 +27,7 @@ import org.hamcrest.Description;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeMatcher;
 
-public class CreacionDeCuentaStepDefinition {
+public class Account_StepDefinition {
 
     private static final String CUSTOMER = "customer";
     /** Máximo de cuentas activas por perfil definido por el banco. */

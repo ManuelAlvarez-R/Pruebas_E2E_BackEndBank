@@ -1,4 +1,4 @@
-package co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions;
+package co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions.deposit;
 
 import co.edu.udea.automation.backendbank.moduloBackendBank.models.Cliente;
 import co.edu.udea.automation.backendbank.moduloBackendBank.questions.RespuestaDelServicio;
@@ -27,7 +27,7 @@ import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.nullValue;
 import static org.hamcrest.Matchers.startsWith;
 
-public class DepositoStepDefinition {
+public class Deposit_StepDefinition {
 
     /** Saldo con el que se deja la cuenta antes del escenario. */
     private static final String SALDO_INICIAL = "100000";
