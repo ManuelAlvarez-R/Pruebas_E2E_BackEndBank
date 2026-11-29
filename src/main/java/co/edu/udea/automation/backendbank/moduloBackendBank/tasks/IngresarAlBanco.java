@@ -1,6 +1,7 @@
 package co.edu.udea.automation.backendbank.moduloBackendBank.tasks;
 
 import io.restassured.http.ContentType;
+import net.serenitybdd.rest.SerenityRest;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
@@ -30,6 +31,9 @@ public class IngresarAlBanco implements Task {
                         .with(solicitud -> solicitud
                                 .contentType(ContentType.JSON)
                                 .body(cuerpo)));
+        if (SerenityRest.lastResponse().statusCode() == 200) {
+            actor.remember("token", SerenityRest.lastResponse().jsonPath().getString("token"));
+        }
     }
 
     public static IngresarAlBanco conUsuarioYContrasena(String usuario, String contrasena) {
