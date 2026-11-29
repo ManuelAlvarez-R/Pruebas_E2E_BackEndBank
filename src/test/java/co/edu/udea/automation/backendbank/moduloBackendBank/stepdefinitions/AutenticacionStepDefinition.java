@@ -2,6 +2,7 @@ package co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions;
 
 import co.edu.udea.automation.backendbank.moduloBackendBank.models.Cliente;
 import co.edu.udea.automation.backendbank.moduloBackendBank.questions.RespuestaDelServicio;
+import co.edu.udea.automation.backendbank.moduloBackendBank.tasks.CambiarEstadoDelCliente;
 import co.edu.udea.automation.backendbank.moduloBackendBank.tasks.ConsultarSaldo;
 import co.edu.udea.automation.backendbank.moduloBackendBank.tasks.IngresarAlBanco;
 import co.edu.udea.automation.backendbank.moduloBackendBank.tasks.RegistrarCliente;
@@ -9,6 +10,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.actors.OnStage;
 
 import java.util.UUID;
@@ -39,6 +41,32 @@ public class AutenticacionStepDefinition {
     public void miEstadoEsActivo() {
         // The registration response is the last one the actor received: it confirms the starting status.
         OnStage.theActorInTheSpotlight().should(seeThat(RespuestaDelServicio.elEstado(), equalTo("activo")));
+    }
+
+    @And("my status is inactive")
+    public void myStatusIsInactive() {
+        String idCliente = OnStage.theActorInTheSpotlight().recall("idCliente");
+        String adminUsuario = credencial("ADMIN_USUARIO");
+        String adminContrasena = credencial("ADMIN_CONTRASENA");
+
+        Actor admin = OnStage.theActorCalled("administrator");
+        admin.attemptsTo(IngresarAlBanco.conUsuarioYContrasena(adminUsuario, adminContrasena));
+        admin.should(seeThat(RespuestaDelServicio.elCodigo(), equalTo(200)));
+
+        String token = admin.asksFor(RespuestaDelServicio.elToken());
+        admin.attemptsTo(CambiarEstadoDelCliente.a(
+                idCliente, "inactivo", "prueba E2E de ingreso con usuario inactivo", token));
+        admin.should(
+                seeThat(RespuestaDelServicio.elCodigo(), equalTo(200)),
+                seeThat(RespuestaDelServicio.elEstado(), equalTo("inactivo")),
+                seeThat(RespuestaDelServicio.elMensaje(), equalTo("el cambio se realizó exitosamente")));
+
+        OnStage.theActorCalled("Cliente");
+    }
+
+    @And("my status is blocked")
+    public void myStatusIsBlocked() {
+        // Escenario @manual: el bloqueo permanente no se puede provocar por la API.
     }
 
     @When("I enter my correct username and password")
@@ -81,6 +109,19 @@ public class AutenticacionStepDefinition {
                 seeThat(RespuestaDelServicio.elMensaje(), equalTo("el usuario o la contraseña son inválidos")));
     }
 
+    @And("I am told that my user is inactive and I must contact the bank")
+    public void iAmToldThatMyUserIsInactiveAndIMustContactTheBank() {
+        OnStage.theActorInTheSpotlight().should(
+                seeThat(RespuestaDelServicio.elCodigo(), equalTo(403)),
+                seeThat(RespuestaDelServicio.elMensaje(), equalTo("su usuario está inactivo y debe contactar al banco")));
+    }
+
+    @And("I am told that my user is blocked and I must contact the bank")
+    public void iAmToldThatMyUserIsBlockedAndIMustContactTheBank() {
+        OnStage.theActorInTheSpotlight().should(
+                seeThat(RespuestaDelServicio.elMensaje(), equalTo("su usuario está bloqueado y debe contactar al banco")));
+    }
+
     @And("I have entered an incorrect username or password consecutively, exceeding the maximum number of allowed attempts")
     public void heIngresadoUsuarioOContrasenaIncorrectosDeFormaConsecutiva() {
         for (int intento = 1; intento <= INTENTOS_MAXIMOS; intento++) {
@@ -106,5 +147,16 @@ public class AutenticacionStepDefinition {
     public void seMeInformaElTiempoQueDeboEsperarAntesDeIntentarDeNuevo() {
         OnStage.theActorInTheSpotlight().should(
                 seeThat(RespuestaDelServicio.elMensaje(), containsString("15 minutos")));
+    }
+
+    private static String credencial(String clave) {
+        String valor = System.getProperty(clave);
+        if (valor == null || valor.isBlank()) {
+            valor = System.getenv(clave);
+        }
+        if (valor == null || valor.isBlank()) {
+            throw new IllegalStateException("Defina " + clave + " (variable de entorno o -D)");
+        }
+        return valor;
     }
 }

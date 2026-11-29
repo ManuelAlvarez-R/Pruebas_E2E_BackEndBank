@@ -2,6 +2,7 @@ package co.edu.udea.automation.backendbank.moduloBackendBank.tasks;
 
 import co.edu.udea.automation.backendbank.moduloBackendBank.models.Cliente;
 import io.restassured.http.ContentType;
+import net.serenitybdd.rest.SerenityRest;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
@@ -23,6 +24,9 @@ public class RegistrarCliente implements Task {
                         .with(solicitud -> solicitud
                                 .contentType(ContentType.JSON)
                                 .body(cliente.comoJson())));
+        if (SerenityRest.lastResponse().statusCode() == 201) {
+            actor.remember("idCliente", SerenityRest.lastResponse().jsonPath().getString("idCliente"));
+        }
     }
 
     public static RegistrarCliente conLosDatos(Cliente cliente) {
