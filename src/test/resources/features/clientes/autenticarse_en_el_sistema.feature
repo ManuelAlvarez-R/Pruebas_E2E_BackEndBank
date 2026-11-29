@@ -1,32 +1,27 @@
-# language: es
-@HU1.4
-Característica: Autenticarse en el sistema
-  Como cliente o colaborador del banco
-  Quiero ingresar con mi usuario y contraseña
-  Para acceder de forma segura a los servicios que me corresponden
+Feature: Sign in to the system
+  As a bank customer or employee
+  I want to sign in with my username and password
+  So that I can securely access the services that correspond to me
 
-  # Caso 1: Sin problemas
-  @ingreso_exitoso
-  Escenario: Ingreso exitoso con usuario y contraseña correctos
-    Dado que estoy registrado en el banco
-    Y mi estado es activo
-    Cuando ingreso mi usuario y contraseña correctos
-    Entonces ingreso al banco
-    Y puedo usar los servicios que me corresponden
+  # Case 1: No problems
+  Scenario: Successful sign-in with the correct username and password
+    Given I am registered at the bank
+    And my status is active
+    When I enter my correct username and password
+    Then I sign in to the bank
+    And I can use the services that correspond to me
 
-  # Caso 2: Contraseña incorrecta
-  @contrasena_incorrecta
-  Escenario: Ingreso rechazado por contraseña incorrecta
-    Dado que estoy registrado en el banco
-    Cuando ingreso mi usuario correcto junto con una contraseña incorrecta
-    Entonces se rechaza el acceso
-    Y se me informa que el usuario o la contraseña son inválidos
+  # Case 2: Incorrect password
+  Scenario: Sign-in rejected because of an incorrect password
+    Given I am registered at the bank
+    When I enter my correct username together with an incorrect password
+    Then access is denied
+    And I am told that the username or the password is invalid
 
-  # Caso 5: Bloqueo por múltiples intentos fallidos
-  @bloqueo_temporal
-  Escenario: Usuario bloqueado temporalmente tras exceder el número de intentos permitidos
-    Dado que estoy registrado en el banco
-    Y he ingresado usuario o contraseña incorrectos de forma consecutiva superando el número máximo de intentos permitidos
-    Cuando intento ingresar nuevamente
-    Entonces mi usuario queda bloqueado temporalmente
-    Y se me informa el tiempo que debo esperar antes de intentar de nuevo
+  # Case 5: Lockout after repeated failed attempts
+  Scenario: User temporarily locked after exceeding the maximum number of allowed attempts
+    Given I am registered at the bank
+    And I have entered an incorrect username or password consecutively, exceeding the maximum number of allowed attempts
+    When I try to sign in again
+    Then my user is temporarily locked
+    And I am told how long I must wait before trying again

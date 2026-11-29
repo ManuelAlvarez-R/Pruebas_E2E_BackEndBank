@@ -5,10 +5,10 @@ import co.edu.udea.automation.backendbank.moduloBackendBank.questions.RespuestaD
 import co.edu.udea.automation.backendbank.moduloBackendBank.tasks.ConsultarSaldo;
 import co.edu.udea.automation.backendbank.moduloBackendBank.tasks.IngresarAlBanco;
 import co.edu.udea.automation.backendbank.moduloBackendBank.tasks.RegistrarCliente;
-import io.cucumber.java.es.Cuando;
-import io.cucumber.java.es.Dado;
-import io.cucumber.java.es.Entonces;
-import io.cucumber.java.es.Y;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import net.serenitybdd.screenplay.actors.OnStage;
 
 import java.util.UUID;
@@ -22,45 +22,45 @@ import static org.hamcrest.Matchers.isEmptyOrNullString;
 import static org.hamcrest.Matchers.lessThan;
 import static org.hamcrest.Matchers.not;
 
-// HU 1.4: Autenticarse en el sistema
+// HU 1.4: Sign in to the system
 public class AutenticacionStepDefinition {
 
     private static final int INTENTOS_MAXIMOS = 3;
 
     private Cliente cliente;
 
-    @Dado("que estoy registrado en el banco")
+    @Given("I am registered at the bank")
     public void queEstoyRegistradoEnElBanco() {
         cliente = Cliente.aleatorio();
         OnStage.theActorCalled("Cliente").attemptsTo(RegistrarCliente.conLosDatos(cliente));
     }
 
-    @Y("mi estado es activo")
+    @And("my status is active")
     public void miEstadoEsActivo() {
-        // La respuesta del registro es la última que recibió el actor: confirma el estado de partida.
+        // The registration response is the last one the actor received: it confirms the starting status.
         OnStage.theActorInTheSpotlight().should(seeThat(RespuestaDelServicio.elEstado(), equalTo("activo")));
     }
 
-    @Cuando("ingreso mi usuario y contraseña correctos")
+    @When("I enter my correct username and password")
     public void ingresoMiUsuarioYContrasenaCorrectos() {
         OnStage.theActorInTheSpotlight().attemptsTo(
                 IngresarAlBanco.conUsuarioYContrasena(cliente.usuario(), cliente.contrasena()));
     }
 
-    @Cuando("ingreso mi usuario correcto junto con una contraseña incorrecta")
+    @When("I enter my correct username together with an incorrect password")
     public void ingresoMiUsuarioCorrectoJuntoConUnaContrasenaIncorrecta() {
         OnStage.theActorInTheSpotlight().attemptsTo(
                 IngresarAlBanco.conUsuarioYContrasena(cliente.usuario(), "ContrasenaIncorrecta99"));
     }
 
-    @Entonces("ingreso al banco")
+    @Then("I sign in to the bank")
     public void ingresoAlBanco() {
         OnStage.theActorInTheSpotlight().should(
                 seeThat(RespuestaDelServicio.elCodigo(), equalTo(200)),
                 seeThat(RespuestaDelServicio.elToken(), not(isEmptyOrNullString())));
     }
 
-    @Y("puedo usar los servicios que me corresponden")
+    @And("I can use the services that correspond to me")
     public void puedoUsarLosServiciosQueMeCorresponden() {
         String token = OnStage.theActorInTheSpotlight().asksFor(RespuestaDelServicio.elToken());
         OnStage.theActorInTheSpotlight().attemptsTo(
@@ -68,20 +68,20 @@ public class AutenticacionStepDefinition {
         OnStage.theActorInTheSpotlight().should(seeThat(RespuestaDelServicio.elCodigo(), not(equalTo(401))));
     }
 
-    @Entonces("se rechaza el acceso")
+    @Then("access is denied")
     public void seRechazaElAcceso() {
         OnStage.theActorInTheSpotlight().should(
                 seeThat(RespuestaDelServicio.elCodigo(), allOf(greaterThanOrEqualTo(400), lessThan(500))),
                 seeThat(RespuestaDelServicio.elToken(), isEmptyOrNullString()));
     }
 
-    @Y("se me informa que el usuario o la contraseña son inválidos")
+    @And("I am told that the username or the password is invalid")
     public void seMeInformaQueElUsuarioOLaContrasenaSonInvalidos() {
         OnStage.theActorInTheSpotlight().should(
                 seeThat(RespuestaDelServicio.elMensaje(), equalTo("el usuario o la contraseña son inválidos")));
     }
 
-    @Y("he ingresado usuario o contraseña incorrectos de forma consecutiva superando el número máximo de intentos permitidos")
+    @And("I have entered an incorrect username or password consecutively, exceeding the maximum number of allowed attempts")
     public void heIngresadoUsuarioOContrasenaIncorrectosDeFormaConsecutiva() {
         for (int intento = 1; intento <= INTENTOS_MAXIMOS; intento++) {
             OnStage.theActorInTheSpotlight().attemptsTo(
@@ -89,20 +89,20 @@ public class AutenticacionStepDefinition {
         }
     }
 
-    @Cuando("intento ingresar nuevamente")
+    @When("I try to sign in again")
     public void intentoIngresarNuevamente() {
         OnStage.theActorInTheSpotlight().attemptsTo(
                 IngresarAlBanco.conUsuarioYContrasena(cliente.usuario(), cliente.contrasena()));
     }
 
-    @Entonces("mi usuario queda bloqueado temporalmente")
+    @Then("my user is temporarily locked")
     public void miUsuarioQuedaBloqueadoTemporalmente() {
         OnStage.theActorInTheSpotlight().should(
                 seeThat(RespuestaDelServicio.elCodigo(), equalTo(423)),
                 seeThat(RespuestaDelServicio.elMensaje(), containsString("bloqueada temporalmente")));
     }
 
-    @Y("se me informa el tiempo que debo esperar antes de intentar de nuevo")
+    @And("I am told how long I must wait before trying again")
     public void seMeInformaElTiempoQueDeboEsperarAntesDeIntentarDeNuevo() {
         OnStage.theActorInTheSpotlight().should(
                 seeThat(RespuestaDelServicio.elMensaje(), containsString("15 minutos")));
