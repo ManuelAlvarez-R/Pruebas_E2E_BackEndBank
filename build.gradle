@@ -16,7 +16,7 @@ plugins {
 
 apply plugin: 'net.serenity-bdd.serenity-gradle-plugin'
 
-group 'co.edu.udea.automation.backendbank'
+group = 'co.edu.udea.automation.backendbank'
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -53,7 +53,7 @@ dependencies {
     annotationProcessor  "org.projectlombok:lombok:${lombokVersion}"
     testCompileOnly  "org.projectlombok:lombok:${lombokVersion}"
 
-    implementation group: 'org.apache.commons', name: 'commons-dbcp2', version: '2.12.0'
+    implementation 'org.apache.commons:commons-dbcp2:2.12.0'
 
 }
 
