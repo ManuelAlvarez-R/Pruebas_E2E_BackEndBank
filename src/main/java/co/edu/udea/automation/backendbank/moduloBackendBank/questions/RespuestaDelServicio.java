@@ -4,6 +4,8 @@ import net.serenitybdd.rest.SerenityRest;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Question;
 
+import java.math.BigDecimal;
+
 public class RespuestaDelServicio {
 
     private RespuestaDelServicio() {
@@ -23,6 +25,17 @@ public class RespuestaDelServicio {
 
     public static Question<String> elToken() {
         return pregunta("el token de la respuesta", () -> SerenityRest.lastResponse().jsonPath().getString("token"));
+    }
+
+    public static Question<String> elCampo(String jsonPath) {
+        return pregunta("el campo " + jsonPath, () -> SerenityRest.lastResponse().jsonPath().getString(jsonPath));
+    }
+
+    public static Question<BigDecimal> elMonto(String jsonPath) {
+        return pregunta("el monto " + jsonPath, () -> {
+            String valor = SerenityRest.lastResponse().jsonPath().getString(jsonPath);
+            return valor == null ? null : new BigDecimal(valor);
+        });
     }
 
     private static <T> Question<T> pregunta(String descripcion, java.util.function.Supplier<T> lectura) {

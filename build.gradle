@@ -16,7 +16,7 @@ plugins {
 
 apply plugin: 'net.serenity-bdd.serenity-gradle-plugin'
 
-group 'co.edu.udea.automation.backendbank'
+group = 'co.edu.udea.automation.backendbank'
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -53,7 +53,7 @@ dependencies {
     annotationProcessor  "org.projectlombok:lombok:${lombokVersion}"
     testCompileOnly  "org.projectlombok:lombok:${lombokVersion}"
 
-    implementation group: 'org.apache.commons', name: 'commons-dbcp2', version: '2.12.0'
+    implementation 'org.apache.commons:commons-dbcp2:2.12.0'
 
 }
 
@@ -70,3 +70,29 @@ tasks.named('test') {
 }
 
 test.finalizedBy aggregate
+
+// Estilos del reporte de Serenity (css, bootstrap, scripts, íconos).
+// El plugin deja el marcador "serenity-resources" pero no copia los archivos cuando la ruta
+// tiene espacios (p. ej. "calidad de software"), y el reporte sale sin estilos.
+// Se copian aquí desde el jar oficial, en la misma versión de Serenity.
+configurations {
+    serenityReportResources
+}
+
+dependencies {
+    serenityReportResources "net.serenity-bdd:serenity-report-resources:${serenityVersion}"
+}
+
+tasks.register('copySerenityReportResources', Copy) {
+    description = 'Copia los estilos del reporte de Serenity a target/site/serenity'
+    from({ zipTree(configurations.serenityReportResources.singleFile) }) {
+        include 'report-resources/**'
+        eachFile { it.path = it.path.substring('report-resources/'.length()) }
+    }
+    includeEmptyDirs = false
+    into layout.projectDirectory.dir('target/site/serenity')
+}
+
+tasks.named('aggregate') {
+    finalizedBy 'copySerenityReportResources'
+}

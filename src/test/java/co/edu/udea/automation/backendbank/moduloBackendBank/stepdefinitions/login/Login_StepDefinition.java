@@ -1,4 +1,4 @@
-package co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions;
+package co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions.login;
 
 import co.edu.udea.automation.backendbank.moduloBackendBank.models.Cliente;
 import co.edu.udea.automation.backendbank.moduloBackendBank.questions.RespuestaDelServicio;
@@ -16,16 +16,15 @@ import net.serenitybdd.screenplay.actors.OnStage;
 import java.util.UUID;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
-import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.anyOf;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.isEmptyOrNullString;
-import static org.hamcrest.Matchers.lessThan;
 import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.nullValue;
 
 // HU 1.4: Sign in to the system
-public class AutenticacionStepDefinition {
+public class Login_StepDefinition {
 
     private static final int INTENTOS_MAXIMOS = 3;
 
@@ -99,13 +98,14 @@ public class AutenticacionStepDefinition {
     @Then("access is denied")
     public void seRechazaElAcceso() {
         OnStage.theActorInTheSpotlight().should(
-                seeThat(RespuestaDelServicio.elCodigo(), allOf(greaterThanOrEqualTo(400), lessThan(500))),
-                seeThat(RespuestaDelServicio.elToken(), isEmptyOrNullString()));
+                seeThat(RespuestaDelServicio.elCodigo(), anyOf(equalTo(401), equalTo(403))),
+                seeThat(RespuestaDelServicio.elToken(), nullValue(String.class)));
     }
 
     @And("I am told that the username or password is invalid")
     public void seMeInformaQueElUsuarioOLaContrasenaSonInvalidos() {
         OnStage.theActorInTheSpotlight().should(
+                seeThat(RespuestaDelServicio.elCodigo(), equalTo(401)),
                 seeThat(RespuestaDelServicio.elMensaje(), equalTo("el usuario o la contraseña son inválidos")));
     }
 

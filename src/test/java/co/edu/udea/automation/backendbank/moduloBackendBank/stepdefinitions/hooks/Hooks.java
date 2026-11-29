@@ -1,4 +1,4 @@
-package co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions;
+package co.edu.udea.automation.backendbank.moduloBackendBank.stepdefinitions.hooks;
 
 import co.edu.udea.automation.backendbank.moduloBackendBank.utils.Configuracion;
 import io.cucumber.java.Before;
