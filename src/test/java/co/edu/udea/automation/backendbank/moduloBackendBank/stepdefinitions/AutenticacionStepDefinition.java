@@ -75,7 +75,7 @@ public class AutenticacionStepDefinition {
                 IngresarAlBanco.conUsuarioYContrasena(cliente.usuario(), cliente.contrasena()));
     }
 
-    @When("I enter my correct username together with an incorrect password")
+    @When("I enter my correct username with an incorrect password")
     public void ingresoMiUsuarioCorrectoJuntoConUnaContrasenaIncorrecta() {
         OnStage.theActorInTheSpotlight().attemptsTo(
                 IngresarAlBanco.conUsuarioYContrasena(cliente.usuario(), "ContrasenaIncorrecta99"));
@@ -88,7 +88,7 @@ public class AutenticacionStepDefinition {
                 seeThat(RespuestaDelServicio.elToken(), not(isEmptyOrNullString())));
     }
 
-    @And("I can use the services that correspond to me")
+    @And("I can use the services that apply to me")
     public void puedoUsarLosServiciosQueMeCorresponden() {
         String token = OnStage.theActorInTheSpotlight().asksFor(RespuestaDelServicio.elToken());
         OnStage.theActorInTheSpotlight().attemptsTo(
@@ -103,7 +103,7 @@ public class AutenticacionStepDefinition {
                 seeThat(RespuestaDelServicio.elToken(), isEmptyOrNullString()));
     }
 
-    @And("I am told that the username or the password is invalid")
+    @And("I am told that the username or password is invalid")
     public void seMeInformaQueElUsuarioOLaContrasenaSonInvalidos() {
         OnStage.theActorInTheSpotlight().should(
                 seeThat(RespuestaDelServicio.elMensaje(), equalTo("el usuario o la contraseña son inválidos")));
@@ -122,7 +122,7 @@ public class AutenticacionStepDefinition {
                 seeThat(RespuestaDelServicio.elMensaje(), equalTo("su usuario está bloqueado y debe contactar al banco")));
     }
 
-    @And("I have entered an incorrect username or password consecutively, exceeding the maximum number of allowed attempts")
+    @And("I have entered an incorrect username or password consecutively beyond the maximum number of attempts allowed")
     public void heIngresadoUsuarioOContrasenaIncorrectosDeFormaConsecutiva() {
         for (int intento = 1; intento <= INTENTOS_MAXIMOS; intento++) {
             OnStage.theActorInTheSpotlight().attemptsTo(
@@ -136,7 +136,7 @@ public class AutenticacionStepDefinition {
                 IngresarAlBanco.conUsuarioYContrasena(cliente.usuario(), cliente.contrasena()));
     }
 
-    @Then("my user is temporarily locked")
+    @Then("my user is temporarily blocked")
     public void miUsuarioQuedaBloqueadoTemporalmente() {
         OnStage.theActorInTheSpotlight().should(
                 seeThat(RespuestaDelServicio.elCodigo(), equalTo(423)),
